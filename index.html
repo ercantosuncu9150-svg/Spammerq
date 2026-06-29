@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAZER WILSON - Bot Sender</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        /* Paneller */
+        .panel {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .panel h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .panel h2 span {
+            color: #667eea;
+        }
+
+        /* Input Grupları */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .input-group input,
+        .input-group select {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #667eea;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255,255,255,0.2);
+        }
+
+        .input-group select option {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        /* Butonlar */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #fff;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-success {
+            background: #48bb78;
+        }
+        .btn-success:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #fc8181;
+        }
+        .btn-danger:hover {
+            background: #f56565;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #ed8936;
+        }
+        .btn-warning:hover {
+            background: #dd6b20;
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Listeler */
+        .list-container {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 5px;
+        }
+
+        .list-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        .list-container::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.02);
+        }
+        .list-container::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-size: 13px;
+            gap: 10px;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item .text {
+            flex: 1;
+            word-break: break-all;
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+        }
+
+        .list-item .text.token-text {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .list-item .actions {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        /* Spammer Kartları */
+        .spammer-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .spammer-card .info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .spammer-card .info span {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .spammer-card .info span strong {
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+        }
+
+        .spammer-card .status-active {
+            color: #48bb78;
+        }
+        .spammer-card .status-stopped {
+            color: #fc8181;
+        }
+
+        .spammer-card .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* İstatistik */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-card .label {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.3);
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            color: rgba(255,255,255,0.1);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(255,255,255,0.03);
+            margin-top: 20px;
+        }
+
+        .footer span {
+            color: #667eea;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.9);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 12px 24px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 14px;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+            display: none;
+            animation: fadeInUp 0.3s ease;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .input-group {
+                flex-direction: column;
+            }
+            .input-group input,
+            .input-group select {
+                min-width: 100%;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .spammer-card .info {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>WAZER WILSON</h1>
+            <p>BOT SENDER SYSTEM</p>
+        </div>
+
+        <!-- İstatistikler -->
+        <div class="stats-grid" id="stats">
+            <div class="stat-card">
+                <div class="number" id="totalTokens">0</div>
+                <div class="label">Token</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalMessages">0</div>
+                <div class="label">Mesaj</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalSpammers">0</div>
+                <div class="label">Spammer</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="activeSpammers">0</div>
+                <div class="label">Aktif</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalSent">0</div>
+                <div class="label">Gönderilen</div>
+            </div>
+        </div>
+
+        <!-- Token Havuzu -->
+        <div class="panel">
+            <h2>🔑 <span>Token</span> Havuzu</h2>
+            <div class="input-group">
+                <input type="text" id="tokenInput" placeholder="Bot token girin (123456:ABC-DEF...)">
+                <button class="btn btn-primary" onclick="addToken()">Ekle</button>
+            </div>
+            <div class="list-container" id="tokenList"></div>
+        </div>
+
+        <!-- Mesaj Havuzu -->
+        <div class="panel">
+            <h2>📝 <span>Mesaj</span> Havuzu</h2>
+            <div class="input-group">
+                <input type="text" id="messageInput" placeholder="Mesaj girin">
+                <button class="btn btn-primary" onclick="addMessage()">Ekle</button>
+            </div>
+            <div class="list-container" id="messageList"></div>
+        </div>
+
+        <!-- Yeni Spammer -->
+        <div class="panel">
+            <h2>🚀 <span>Yeni</span> Spammer</h2>
+            <div class="input-group">
+                <select id="spammerToken"><option value="">Token seçin</option></select>
+                <input type="text" id="spammerChat" placeholder="Chat ID (örn: -1001234567890)">
+                <select id="spammerMessage"><option value="">Mesaj seçin (otomatik)</option></select>
+                <input type="number" id="spammerDelay" value="5000" min="1000" max="30000" style="min-width:80px; flex:0.5;">
+                <button class="btn btn-success" onclick="createSpammer()">Oluştur</button>
+            </div>
+            <small style="color:rgba(255,255,255,0.2); font-size:11px;">Delay: 1000-30000 ms | Bot token havuzda olmalı</small>
+        </div>
+
+        <!-- Spammer Listesi -->
+        <div class="panel">
+            <h2>📊 <span>Spammer</span>'lar
+                <button class="btn btn-danger btn-sm" onclick="stopAll()" style="float:right;">Tümünü Durdur</button>
+                <button class="btn btn-warning btn-sm" onclick="startAll()" style="float:right; margin-right:8px;">Tümünü Başlat</button>
+            </h2>
+            <div id="spammerList" style="margin-top:15px;"></div>
+        </div>
+
+        <div class="footer">
+            <span>WAZER WILSON</span> © 2026 — Kalıcı Oturum
+        </div>
+    </div>
+
+    <!-- Toast Bildirimi -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============== VERİ YÖNETİMİ (localStorage) ==============
+        function loadData() {
+            try {
+                return {
+                    tokens: JSON.parse(localStorage.getItem('ww_tokens')) || [],
+                    messages: JSON.parse(localStorage.getItem('ww_messages')) || [],
+                    spammers: JSON.parse(localStorage.getItem('ww_spammers')) || {}
+                };
+            } catch {
+                return { tokens: [], messages: [], spammers: {} };
+            }
+        }
+
+        function saveData(data) {
+            localStorage.setItem('ww_tokens', JSON.stringify(data.tokens));
+            localStorage.setItem('ww_messages', JSON.stringify(data.messages));
+            localStorage.setItem('ww_spammers', JSON.stringify(data.spammers));
+        }
+
+        let appData = loadData();
+        let spamIntervals = {};
+
+        // ============== TOAST ==============
+        function showToast(message, duration = 3000) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, duration);
+        }
+
+        // ============== TELEGRAM MESAJ GÖNDER ==============
+        async function sendTelegramMessage(botToken, chatId, message) {
+            try {
+                // Typing efekti
+                await fetch(`https://api.telegram.org/bot${botToken}/sendChatAction`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: chatId, action: 'typing' })
+                });
+
+                const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+
+                const result = await response.json();
+                return result.ok;
+            } catch {
+                return false;
+            }
+        }
+
+        // ============== SPAM LOOP ==============
+        function startSpamLoop(spamId) {
+            if (spamIntervals[spamId]) {
+                clearInterval(spamIntervals[spamId]);
+                delete spamIntervals[spamId];
+            }
+
+            const config = appData.spammers[spamId];
+            if (!config || config.status !== 'running') return;
+
+            const messages = appData.messages;
+            const delay = config.delayMs || 5000;
+
+            // İlk mesajı hemen gönder
+            sendSpamMessage(spamId);
+
+            // Interval başlat
+            spamIntervals[spamId] = setInterval(() => {
+                sendSpamMessage(spamId);
+            }, delay);
+        }
+
+        async function sendSpamMessage(spamId) {
+            const config = appData.spammers[spamId];
+            if (!config || config.status !== 'running') {
+                if (spamIntervals[spamId]) {
+                    clearInterval(spamIntervals[spamId]);
+                    delete spamIntervals[spamId];
+                }
+                return;
+            }
+
+            const messages = appData.messages;
+            let message = 'Test mesajı';
+            if (messages.length > 0) {
+                const idx = config.messageIndex || 0;
+                const index = idx >= messages.length ? 0 : idx;
+                message = messages[index];
+            }
+
+            const success = await sendTelegramMessage(config.botToken, config.chatId, message);
+
+            if (success) {
+                config.sentCount = (config.sentCount || 0) + 1;
+                config.lastSent = Date.now();
+                appData.spammers[spamId] = config;
+                saveData(appData);
+                updateUI();
+            } else {
+                // Hata durumunda 5 dakika bekle
+                showToast('⚠️ Mesaj gönderilemedi: ' + config.botToken.substring(0,10) + '...', 3000);
+            }
+        }
+
+        // ============== UI İŞLEMLERİ ==============
+        function updateUI() {
+            // İstatistikler
+            const totalSent = Object.values(appData.spammers).reduce((sum, s) => sum + (s.sentCount || 0), 0);
+            const active = Object.values(appData.spammers).filter(s => s.status === 'running').length;
+
+            document.getElementById('totalTokens').textContent = appData.tokens.length;
+            document.getElementById('totalMessages').textContent = appData.messages.length;
+            document.getElementById('totalSpammers').textContent = Object.keys(appData.spammers).length;
+            document.getElementById('activeSpammers').textContent = active;
+            document.getElementById('totalSent').textContent = totalSent;
+
+            // Token Listesi
+            const tokenList = document.getElementById('tokenList');
+            tokenList.innerHTML = appData.tokens.map(t =>
+                `<div class="list-item">
+                    <span class="text token-text">${t}</span>
+                    <div class="actions">
+                        <button class="btn btn-danger btn-sm" onclick="removeToken('${t}')">Sil</button>
+                    </div>
+                </div>`
+            ).join('');
+
+            // Token Select
+            const tokenSelect = document.getElementById('spammerToken');
+            tokenSelect.innerHTML = '<option value="">Token seçin</option>' +
+                appData.tokens.map(t => `<option value="${t}">${t.substring(0,20)}...</option>`).join('');
+
+            // Mesaj Listesi
+            const messageList = document.getElementById('messageList');
+            messageList.innerHTML = appData.messages.map((m, i) =>
+                `<div class="list-item">
+                    <span class="text">${i+1}. ${m}</span>
+                    <div class="actions">
+                        <button class="btn btn-danger btn-sm" onclick="removeMessage(${i})">Sil</button>
+                    </div>
+                </div>`
+            ).join('');
+
+            // Mesaj Select
+            const msgSelect = document.getElementById('spammerMessage');
+            msgSelect.innerHTML = '<option value="">Otomatik</option>' +
+                appData.messages.map((m, i) => `<option value="${i}">${i+1}. ${m.substring(0,40)}...</option>`).join('');
+
+            // Spammer Listesi
+            const spammerList = document.getElementById('spammerList');
+            const spammers = appData.spammers;
+            if (Object.keys(spammers).length === 0) {
+                spammerList.innerHTML = '<p style="color:rgba(255,255,255,0.2); text-align:center; font-size:14px;">Spammer yok</p>';
+            } else {
+                spammerList.innerHTML = Object.entries(spammers).map(([id, c]) => `
+                    <div class="spammer-card">
+                        <div class="info">
+                            <span><strong>ID:</strong> ${id}</span>
+                            <span><strong>Token:</strong> ${c.botToken.substring(0,15)}...</span>
+                            <span><strong>Chat:</strong> ${c.chatId}</span>
+                            <span><strong>Durum:</strong> <span class="${c.status === 'running' ? 'status-active' : 'status-stopped'}">${c.status === 'running' ? '✅ Aktif' : '⏸️ Durduruldu'}</span></span>
+                            <span><strong>Gönderilen:</strong> ${c.sentCount || 0}</span>
+                            <span><strong>Delay:</strong> ${c.delayMs}ms</span>
+                            ${c.lastSent ? `<span><strong>Son:</strong> ${new Date(c.lastSent).toLocaleTimeString()}</span>` : ''}
+                        </div>
+                        <div class="actions">
+                            ${c.status === 'running' ?
+                                `<button class="btn btn-warning btn-sm" onclick="stopSpam('${id}')">Durdur</button>` :
+                                `<button class="btn btn-success btn-sm" onclick="startSpam('${id}')">Başlat</button>`
+                            }
+                            <button class="btn btn-danger btn-sm" onclick="removeSpammer('${id}')">Sil</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Spam intervallarını senkronize et
+            Object.keys(spammers).forEach(id => {
+                if (spammers[id].status === 'running' && !spamIntervals[id]) {
+                    startSpamLoop(id);
+                }
+                if (spammers[id].status !== 'running' && spamIntervals[id]) {
+                    clearInterval(spamIntervals[id]);
+                    delete spamIntervals[id];
+                }
+            });
+        }
+
+        // ============== TOKEN İŞLEMLERİ ==============
+        function addToken() {
+            const input = document.getElementById('tokenInput');
+            const token = input.value.trim();
+            if (!token) return showToast('❌ Token girin!');
+
+            if (appData.tokens.includes(token)) {
+                return showToast('⚠️ Token zaten mevcut!');
+            }
+
+            appData.tokens.push(token);
+            saveData(appData);
+            input.value = '';
+            updateUI();
+            showToast('✅ Token eklendi!');
+        }
+
+        function removeToken(token) {
+            if (!confirm('Bu token silinsin mi?')) return;
+            appData.tokens = appData.tokens.filter(t => t !== token);
+            saveData(appData);
+            updateUI();
+            showToast('🗑️ Token silindi');
+        }
+
+        // ============== MESAJ İŞLEMLERİ ==============
+        function addMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            if (!message) return showToast('❌ Mesaj girin!');
+
+            if (appData.messages.includes(message)) {
+                return showToast('⚠️ Mesaj zaten mevcut!');
+            }
+
+            appData.messages.push(message);
+            saveData(appData);
+            input.value = '';
+            updateUI();
+            showToast('✅ Mesaj eklendi!');
+        }
+
+        function removeMessage(index) {
+            if (!confirm('Bu mesaj silinsin mi?')) return;
+            appData.messages.splice(index, 1);
+            saveData(appData);
+            updateUI();
+            showToast('🗑️ Mesaj silindi');
+        }
+
+        // ============== SPAMMER İŞLEMLERİ ==============
+        function createSpammer() {
+            const token = document.getElementById('spammerToken').value;
+            const chat = document.getElementById('spammerChat').value.trim();
+            const msgIndex = document.getElementById('spammerMessage').value;
+            const delay = parseInt(document.getElementById('spammerDelay').value);
+
+            if (!token) return showToast('❌ Token seçin!');
+            if (!chat) return showToast('❌ Chat ID girin!');
+            if (isNaN(delay) || delay < 1000 || delay > 30000) {
+                return showToast('⚠️ Delay 1000-30000 ms olmalı!');
+            }
+
+            const id = 'spam_' + Date.now();
+            appData.spammers[id] = {
+                botToken: token,
+                chatId: chat,
+                messageIndex: msgIndex ? parseInt(msgIndex) : 0,
+                delayMs: delay,
+                status: 'stopped',
+                sentCount: 0,
+                lastSent: null,
+                createdAt: new Date().toISOString()
+            };
+
+            saveData(appData);
+            updateUI();
+            showToast('✅ Spammer oluşturuldu!');
+
+            // Otomatik başlat
+            setTimeout(() => startSpam(id), 500);
+        }
+
+        function startSpam(id) {
+            if (!appData.spammers[id]) return showToast('❌ Spammer bulunamadı');
+            if (appData.spammers[id].status === 'running') return showToast('⚠️ Zaten çalışıyor');
+
+            appData.spammers[id].status = 'running';
+            appData.spammers[id].lastSent = null;
+            saveData(appData);
+            startSpamLoop(id);
+            updateUI();
+            showToast('▶️ Spammer başlatıldı!');
+        }
+
+        function stopSpam(id) {
+            if (!appData.spammers[id]) return;
+            appData.spammers[id].status = 'stopped';
+            if (spamIntervals[id]) {
+                clearInterval(spamIntervals[id]);
+                delete spamIntervals[id];
+            }
+            saveData(appData);
+            updateUI();
+            showToast('⏸️ Spammer durduruldu');
+        }
+
+        function removeSpammer(id) {
+            if (!confirm('Bu spammer silinsin mi?')) return;
+            if (spamIntervals[id]) {
+                clearInterval(spamIntervals[id]);
+                delete spamIntervals[id];
+            }
+            delete appData.spammers[id];
+            saveData(appData);
+            updateUI();
+            showToast('🗑️ Spammer silindi');
+        }
+
+        function startAll() {
+            const spammers = Object.keys(appData.spammers);
+            if (spammers.length === 0) return showToast('⚠️ Spammer yok');
+            spammers.forEach(id => {
+                if (appData.spammers[id].status !== 'running') {
+                    startSpam(id);
+                }
+            });
+            showToast('▶️ Tüm spammer\'lar başlatıldı!');
+        }
+
+        function stopAll() {
+            const spammers = Object.keys(appData.spammers);
+            if (spammers.length === 0) return showToast('⚠️ Spammer yok');
+            spammers.forEach(id => {
+                if (appData.spammers[id].status === 'running') {
+                    stopSpam(id);
+                }
+            });
+            showToast('⏸️ Tüm spammer\'lar durduruldu!');
+        }
+
+        // ============== OTOMATİK YENİLEME ==============
+        setInterval(() => {
+            // Verileri güncelle
+            const saved = loadData();
+            appData = saved;
+            updateUI();
+        }, 30000);
+
+        // ============== BAŞLAT ==============
+        updateUI();
+        showToast('✅ Sistem hazır! ' + Object.keys(appData.spammers).length + ' spammer yüklendi.', 2000);
+
+        console.log('🚀 WAZER WILSON Bot Sender System');
+        console.log('📊 Toplam Token:', appData.tokens.length);
+        console.log('📊 Toplam Mesaj:', appData.messages.length);
+        console.log('📊 Toplam Spammer:', Object.keys(appData.spammers).length);
+        console.log('💾 Veriler localStorage\'da kalıcı olarak saklanır.');
+    </script>
+</body>
+</html>
